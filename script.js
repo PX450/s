@@ -11,25 +11,7 @@ const messages = [
     "Even your flaws are perfect to me.",
     "I never knew I could love someone this much until I met you.",
     "You're the melody my heart constantly hums.",
-    "I love how we don't even need to speak to understand each other.",
-    "You make the ordinary moments feel extraordinary.",
-    "My favorite place in the world is right next to you.",
-    "You inspire me to be a better person every single day.",
-    "I love the way you say my name.",
-    "Thank you for being my safe space.",
-    "I still get butterflies when I see you.",
-    "You are the best plot twist in the story of my life.",
-    "I love you more today than yesterday, but less than tomorrow.",
-    "When I'm with you, the rest of the world just fades away.",
-    "You have the most infectious smile I've ever known.",
-    "I love the sound of your voice, especially when you're sleepy.",
-    "You understand me in ways nobody else ever has.",
-    "Every day with you is a new adventure.",
-    "I love the way you passionately defend the things you care about.",
-    "You make me feel incredibly lucky just to know you.",
-    "I love how you remember the tiny details about people.",
-    "My heart is permanently synchronized with yours.",
-    "You are my greatest serendipity."
+    
 ];
 
 // Dynamically generate up to 100+ unique reasons to fulfill the 'Infinite Message' requirement.
