@@ -1,0 +1,239 @@
+:root {
+    --bg-color: #050505;
+    --rose-color: #ff1a55;
+    --rose-glow: rgba(255, 26, 85, 0.6);
+    --text-main: #f0f0f0;
+    --text-accent: #ff4d79;
+    --font-heading: 'Playfair Display', serif;
+    --font-mono: 'Space Mono', monospace;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow: hidden;
+    font-family: var(--font-mono);
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* Soften text slightly */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Binary Rain Background (CSS gradient version for performance & depth) */
+body::before {
+    content: " ";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, #000 90%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+#roseCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    /* Extra soft glow filter applied via CSS for hardware acceleration */
+    filter: drop-shadow(0 0 12px var(--rose-glow));
+    transition: filter 3s ease, transform 10s linear;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    /* Let clicks pass through except for interactive elements */
+}
+
+/* The Seed */
+.seed {
+    width: 6px;
+    height: 6px;
+    background-color: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px 5px rgba(255, 26, 85, 0.8), 0 0 30px 10px rgba(255, 255, 255, 0.5);
+    animation: pulseSeed 2s infinite alternate;
+}
+
+@keyframes pulseSeed {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.6;
+        box-shadow: 0 0 10px 2px rgba(255, 26, 85, 0.5);
+    }
+
+    100% {
+        transform: scale(1.3);
+        opacity: 1;
+        box-shadow: 0 0 25px 12px rgba(255, 255, 255, 1);
+    }
+}
+
+#message-container {
+    position: absolute;
+    top: 20%;
+    width: 85%;
+    max-width: 700px;
+    text-align: center;
+    pointer-events: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+}
+
+#message-text {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-main);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4), 0 0 20px var(--rose-glow);
+    margin: 0;
+    line-height: 1.4;
+    letter-spacing: 1px;
+}
+
+/* Typewriter Cursor */
+.cursor::after {
+    content: '|';
+    animation: blink 1s step-start infinite;
+    color: var(--text-accent);
+    margin-left: 5px;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+#tell-me-more {
+    position: absolute;
+    bottom: 12%;
+    background: rgba(10, 10, 10, 0.6);
+    border: 1px solid var(--rose-color);
+    color: var(--text-accent);
+    padding: 14px 35px;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: all 0.4s ease;
+    border-radius: 40px;
+    box-shadow: 0 0 15px rgba(255, 26, 85, 0.2), inset 0 0 10px rgba(255, 26, 85, 0.1);
+    backdrop-filter: blur(8px);
+}
+
+#tell-me-more:hover {
+    background: var(--rose-glow);
+    color: #fff;
+    box-shadow: 0 0 25px rgba(255, 26, 85, 0.6), inset 0 0 15px rgba(255, 26, 85, 0.4);
+    transform: translateY(-3px) scale(1.02);
+}
+
+#tell-me-more:active {
+    transform: translateY(1px);
+}
+
+#footer {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.2);
+    z-index: 5;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none !important;
+    transition: opacity 1.5s ease;
+}
+
+.visible {
+    opacity: 1;
+    pointer-events: auto !important;
+}
+
+/* Binary Rain Elements */
+#binary-rain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    opacity: 0.15;
+}
+
+.drop {
+    position: absolute;
+    color: var(--rose-color);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+    animation: fall linear infinite;
+    text-shadow: 0 0 5px var(--rose-color);
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(105vh);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    #message-text {
+        font-size: 1.5rem;
+    }
+
+    #tell-me-more {
+        font-size: 0.8rem;
+        padding: 12px 25px;
+    }
+}
